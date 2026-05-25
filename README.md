@@ -1,22 +1,48 @@
-# CentarCeres WordPress Migration Repository
+# CentarCeres WordPress Repository
 
-This repository is used to document and prepare the migration of the CentarCeres WordPress/Elementor website.
+This repository is used to take ownership of the existing CentarCeres WordPress/Elementor site before making migration or architecture decisions.
 
-The current production site runs on WordPress + Elementor.
+Current priority:
 
-The long-term goal is to move toward a clean static site workflow, most likely using Astro, with local editing in VS Code and deployment to Hetzner.
+- preserve production backups outside git
+- run WordPress locally with Docker
+- restore the EasyWP backup locally
+- verify local behavior against production
 
-## Purpose of this repository
+## Local WordPress Runtime
 
-This repository contains:
+The local runtime uses the official WordPress image, MariaDB, phpMyAdmin, and persistent Docker volumes.
 
-- migration notes
-- SEO preservation documentation
-- current WordPress structure notes
-- URL and metadata inventory
-- plugin/theme notes
-- deployment planning
-- future static migration preparation
+1. Copy the example environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+2. Start the runtime:
+
+```powershell
+docker compose up -d
+```
+
+3. Open:
+
+- WordPress: `http://localhost:8080`
+- phpMyAdmin: `http://localhost:8081`
+
+4. Follow the restore guide:
+
+[docs/local-restore-guide.md](docs/local-restore-guide.md)
+
+## Backup Location
+
+The verified local EasyWP backup is stored outside this repository:
+
+```text
+D:\project\ceres\easywp_site_backup\25052026
+```
+
+See [docs/local-backup-status.md](docs/local-backup-status.md) for the backup inventory.
 
 ## Important
 
@@ -26,8 +52,9 @@ Do not commit:
 
 - `.wpress` exports
 - SQL database dumps
-- `wp-content/uploads`
+- `wp-content`
+- uploads
 - cache folders
 - backup archives
 
-Raw backups are stored locally outside this repository.
+Raw backups must stay outside this repository.

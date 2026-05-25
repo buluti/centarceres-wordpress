@@ -30,8 +30,12 @@ dist/
 .astro/
 .env
 .env.*
+!.env.example
 README.md
 
 # Local backup folders (outside repo)
 easywp_site_backup/
 **/easywp_site_backup/
+
+# Local WordPress runtime data should stay in Docker volumes or outside git
+wp-content/
